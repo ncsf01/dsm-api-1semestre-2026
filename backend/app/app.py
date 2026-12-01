@@ -20,6 +20,10 @@ PASTA_DADOS = os.path.join(PASTA_FRONT, "js", "Dados do Colab")
 
 app = Flask(__name__, static_folder=PASTA_FRONT, static_url_path="")
 
+from kredita import bp as kredita_bp
+
+app.register_blueprint(kredita_bp)
+
 TIPOS_VALIDOS = {"pergunta", "sugestao", "critica"}
 REGEX_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
